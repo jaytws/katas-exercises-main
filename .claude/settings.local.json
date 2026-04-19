@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python main.py)",
+      "Bash(python main.py 2)",
+      "Bash(1)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(source test_venv/bin/activate)",
+      "Bash(deactivate)",
+      "Bash(grep -h \"^from ui\\\\|^import ui\" travel_assistant/ui/*.py)",
+      "Bash(grep -rn \"def node_save_and_end\\\\|save_and_end\" travel_assistant/graph/*.py)",
+      "Bash(ls -la travel_assistant/*.py)",
+      "Bash(ls -la travel_assistant/graph/*.py)"
+    ]
+  }
+}
