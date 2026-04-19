@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone Assessment - travel_assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.65;
+            color: #333;
+            background: #fff;
+            font-size: 16px;
+            font-weight: 400;
+        }
+        
+        .header {
+            background: #003d4f;
+            padding: 3rem 2rem;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .tw-logo {
+            margin-bottom: 2.5rem;
+        }
+        
+        .tw-logo svg {
+            height: 32px;
+            width: auto;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+        
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.125rem;
+            font-weight: 400;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .score-section {
+            background: #F5F5F5;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .score-visual {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            flex-shrink: 0;
+        }
+        
+        .score-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .score-ring-bg {
+            fill: none;
+            stroke: #E0E0E0;
+            stroke-width: 10;
+        }
+        
+        .score-ring-progress {
+            fill: none;
+            stroke: #00CC66;
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dasharray 1s ease;
+        }
+        
+        .score-number {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: #00CC66;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+        
+        .score-label {
+            font-size: 0.875rem;
+            color: #999;
+            margin-top: 0.25rem;
+            font-weight: 400;
+        }
+        
+        .score-details {
+            flex: 1;
+        }
+        
+        .overall-rating {
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: #00CC66;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .summary {
+            font-size: 1rem;
+            line-height: 1.75;
+            color: #666;
+            font-weight: 400;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+        }
+        
+        .section h2 {
+            font-size: 1.875rem;
+            margin-bottom: 2rem;
+            color: #000;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        
+        .category {
+            background: #F5F5F5;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            transition: background 0.2s ease;
+        }
+        
+        .category:hover {
+            background: #EBEBEB;
+        }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .category h3 {
+            font-size: 1.125rem;
+            color: #000;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        
+        .quality-badge {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            border-radius: 2px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .justification {
+            color: #666;
+            line-height: 1.75;
+            font-size: 0.9375rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-improvements {
+            margin-top: 1.5rem;
+        }
+        
+        .category-improvements h4 {
+            font-size: 0.875rem;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+        
+        .category-improvements ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .category-improvements li {
+            padding: 0.5rem 0 0.5rem 1.25rem;
+            color: #666;
+            line-height: 1.65;
+            font-size: 0.875rem;
+            position: relative;
+        }
+        
+        .category-improvements li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.9rem;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #F7B500;
+        }
+        
+        .insights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .insight-box {
+            background: #F5F5F5;
+            padding: 2rem;
+        }
+        
+        .insight-box h3 {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: #000;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        
+        .insight-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .insight-box li {
+            padding: 0.875rem 0;
+            border-bottom: 1px solid #E0E0E0;
+            color: #666;
+            line-height: 1.65;
+            font-size: 0.9375rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .insight-box li:last-child {
+            border-bottom: none;
+        }
+        
+        .insight-box li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 1.25rem;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+        }
+        
+        .insight-box.strengths li::before {
+            background: #00B050;
+        }
+        
+        .insight-box.improvements li::before {
+            background: #F7B500;
+        }
+        
+        .footer {
+            background: #003d4f;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            margin-top: 4rem;
+        }
+        
+        .footer .tw-brand {
+            color: #fff;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .score-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+            
+            .header h1 {
+                font-size: 1.875rem;
+            }
+            
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="tw-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408.81 65.49">
+                    <defs>
+                        <style>.cls-1{fill:#f2617a;}.cls-2{fill:#ffffff;}</style>
+                    </defs>
+                    <g>
+                        <g>
+                            <polygon class="cls-1" points="27.21 0 0 53.41 12.64 53.41 39.86 0 27.21 0"/>
+                            <path class="cls-2" d="M183.81,21.38l-2.18,4.27h-.13a9.6,9.6,0,0,0-4-4A12.41,12.41,0,0,0,172,20.52a12.86,12.86,0,0,0-5.91,1.3,12.61,12.61,0,0,0-4.31,3.5,15.33,15.33,0,0,0-2.63,5.08,19.9,19.9,0,0,0-.9,6A24.67,24.67,0,0,0,159,42.6a14.41,14.41,0,0,0,2.45,5.14,11.73,11.73,0,0,0,4.27,3.47,14,14,0,0,0,6.2,1.27,13,13,0,0,0,5.54-1.21,8.64,8.64,0,0,0,4.06-3.75h.12v4.22c0,5-2.34,7.86-7,7.86s-7.14-2-8.46-3.64L163,62.25s3.6,3.24,10.41,3.24C184.7,65.49,190,60,190,51.36v-30Zm-2.64,18.93a8.87,8.87,0,0,1-1.4,2.82,7,7,0,0,1-2.35,2,7,7,0,0,1-3.28.74,6.21,6.21,0,0,1-3.41-.87,6.8,6.8,0,0,1-2.2-2.23,9,9,0,0,1-1.17-3.06,17.31,17.31,0,0,1-.35-3.44,14.34,14.34,0,0,1,.41-3.44,8.55,8.55,0,0,1,1.3-2.91,6.7,6.7,0,0,1,2.23-2,6.38,6.38,0,0,1,3.19-.74,7.2,7.2,0,0,1,3.59.8A6.44,6.44,0,0,1,180,30.12a9.37,9.37,0,0,1,1.24,3.13,17.9,17.9,0,0,1,.37,3.74A11.73,11.73,0,0,1,181.17,40.31Z"/>
+                            <path class="cls-2" d="M66.54,9.18V25.84h.19A10.13,10.13,0,0,1,71,21.79a11.44,11.44,0,0,1,5.07-1.27,15,15,0,0,1,5.8,1,8.69,8.69,0,0,1,3.56,2.66,10.42,10.42,0,0,1,1.82,4.15,25.88,25.88,0,0,1,.53,5.42v19.7H79V35.32a11.17,11.17,0,0,0-1.24-5.91c-.82-1.31-2.29-2-4.39-2-2.4,0-4.13.72-5.21,2.14s-1.61,3.77-1.61,7V53.41H57.75V9.18Z"/>
+                            <path class="cls-2" d="M91.47,30.46a14.87,14.87,0,0,1,3.34-5.33,15.21,15.21,0,0,1,5.2-3.41,20,20,0,0,1,13.66,0,14.56,14.56,0,0,1,8.58,8.74,19.75,19.75,0,0,1,1.18,7,19.54,19.54,0,0,1-1.18,6.94,15.15,15.15,0,0,1-3.34,5.29A14.62,14.62,0,0,1,113.67,53,20.52,20.52,0,0,1,100,53a14.72,14.72,0,0,1-5.2-3.38,14.87,14.87,0,0,1-3.34-5.29,19.32,19.32,0,0,1-1.18-6.94A19.53,19.53,0,0,1,91.47,30.46Zm8,10.71a9.81,9.81,0,0,0,1.27,3.29,6.7,6.7,0,0,0,2.38,2.32,7.26,7.26,0,0,0,3.72.87,7.42,7.42,0,0,0,3.74-.87A6.65,6.65,0,0,0,113,44.46a10,10,0,0,0,1.27-3.29,18.46,18.46,0,0,0,.37-3.74,19.07,19.07,0,0,0-.37-3.78A9.77,9.77,0,0,0,113,30.36,7.09,7.09,0,0,0,110.57,28a7.32,7.32,0,0,0-3.74-.89,6.73,6.73,0,0,0-6.1,3.21,9.57,9.57,0,0,0-1.27,3.29,19.08,19.08,0,0,0-.38,3.78A18.46,18.46,0,0,0,99.46,41.17Z"/>
+                            <path class="cls-2" d="M147.43,53.41V49h-.18a9.93,9.93,0,0,1-4.34,4,12.88,12.88,0,0,1-5.45,1.23,15.57,15.57,0,0,1-5.79-.92,8.28,8.28,0,0,1-3.56-2.64,10.23,10.23,0,0,1-1.83-4.15,25.88,25.88,0,0,1-.53-5.42V21.38h8.8V39.47a11.21,11.21,0,0,0,1.24,5.92q1.23,1.95,4.4,2,3.59,0,5.2-2.14c1.07-1.42,1.61-3.77,1.61-7V21.38h8.79v32Z"/>
+                            <path class="cls-2" d="M202.08,9.18V25.84h.18a10.19,10.19,0,0,1,4.28-4.05,11.44,11.44,0,0,1,5.07-1.27,15,15,0,0,1,5.8,1A8.69,8.69,0,0,1,221,24.14a10.57,10.57,0,0,1,1.83,4.15,25.9,25.9,0,0,1,.52,5.42v19.7h-8.79V35.32a11.26,11.26,0,0,0-1.24-5.91q-1.24-2-4.4-2c-2.4,0-4.13.72-5.2,2.14s-1.61,3.77-1.61,7V53.41h-8.8V9.18Z"/>
+                            <path class="cls-2" d="M290.46,30.46A14.69,14.69,0,0,1,299,21.72a20,20,0,0,1,13.66,0,14.63,14.63,0,0,1,8.58,8.74,19.75,19.75,0,0,1,1.18,7,19.54,19.54,0,0,1-1.18,6.94,15,15,0,0,1-3.35,5.29A14.49,14.49,0,0,1,312.67,53,20.52,20.52,0,0,1,299,53a14.63,14.63,0,0,1-5.2-3.38,15,15,0,0,1-3.35-5.29,19.54,19.54,0,0,1-1.17-6.94A19.75,19.75,0,0,1,290.46,30.46Zm8,10.71a10,10,0,0,0,1.27,3.29,6.81,6.81,0,0,0,2.39,2.32,7.26,7.26,0,0,0,3.72.87,7.42,7.42,0,0,0,3.74-.87A6.73,6.73,0,0,0,312,44.46a10,10,0,0,0,1.27-3.29,18.46,18.46,0,0,0,.37-3.74,19.07,19.07,0,0,0-.37-3.78A9.77,9.77,0,0,0,312,30.36,7.18,7.18,0,0,0,309.57,28a7.32,7.32,0,0,0-3.74-.89,7.16,7.16,0,0,0-3.72.89,7.27,7.27,0,0,0-2.39,2.32,9.77,9.77,0,0,0-1.27,3.29,19.85,19.85,0,0,0-.37,3.78A19.2,19.2,0,0,0,298.45,41.17Z"/>
+                            <path class="cls-2" d="M358.73,9.18V32.91l11.08-11.53h10.41L368.14,33.15l13.45,20.26H370.93L362.14,39.1l-3.41,3.28v11h-8.8V9.18Z"/>
+                            <path class="cls-2" d="M388.09,45.45a5.17,5.17,0,0,0,1.51,1.67,6.73,6.73,0,0,0,2.14,1,9.92,9.92,0,0,0,2.51.31,9,9,0,0,0,1.95-.22,6.54,6.54,0,0,0,1.86-.68,4.14,4.14,0,0,0,1.39-1.24,3.24,3.24,0,0,0,.56-2c0-1.32-.88-2.31-2.63-3a53.14,53.14,0,0,0-7.34-2c-1.28-.29-2.53-.63-3.75-1A12.68,12.68,0,0,1,383,36.78a7.45,7.45,0,0,1-2.29-2.42,6.83,6.83,0,0,1-.87-3.56,9.58,9.58,0,0,1,1.21-5.08,8.86,8.86,0,0,1,3.19-3.13A14,14,0,0,1,388.74,21a27.4,27.4,0,0,1,5.07-.46,25.37,25.37,0,0,1,5.05.49,13.26,13.26,0,0,1,4.37,1.68,10,10,0,0,1,3.19,3.12,10.55,10.55,0,0,1,1.52,4.93h-8.36a3.87,3.87,0,0,0-1.92-3.44,8.78,8.78,0,0,0-4.09-.9,15.47,15.47,0,0,0-1.61.09,5.47,5.47,0,0,0-1.58.41,3.08,3.08,0,0,0-1.21.9,2.34,2.34,0,0,0-.49,1.57,2.38,2.38,0,0,0,.86,1.92,6.62,6.62,0,0,0,2.26,1.21,28.55,28.55,0,0,0,3.19.84q1.8.38,3.66.81a34.94,34.94,0,0,1,3.74,1.05,12.24,12.24,0,0,1,3.25,1.64,7.87,7.87,0,0,1,2.3,2.54,7.43,7.43,0,0,1,.87,3.75,9.72,9.72,0,0,1-4.59,8.73,13.5,13.5,0,0,1-4.67,1.83,27.44,27.44,0,0,1-5.36.52,26.59,26.59,0,0,1-5.45-.55A14.24,14.24,0,0,1,384,51.8a10.17,10.17,0,0,1-4.86-8.8h8.36A4.76,4.76,0,0,0,388.09,45.45Z"/>
+                            <path class="cls-2" d="M241.93,46.84a4.35,4.35,0,0,1-3-.74,4.35,4.35,0,0,1-.74-3V27.27h4.91l3-5.89h-7.9v-9.6h-8.8v9.6H225l-3,5.88h7.39V46.16a8.13,8.13,0,0,0,.81,3.9,5.74,5.74,0,0,0,2.2,2.3,9.27,9.27,0,0,0,3.22,1.08,25.16,25.16,0,0,0,3.87.28c.87,0,1.75,0,2.66-.06a21.4,21.4,0,0,0,2.48-.25V46.59a10.42,10.42,0,0,1-1.3.19C242.9,46.82,242.43,46.84,241.93,46.84Z"/>
+                            <path class="cls-2" d="M52.27,46.84a4.36,4.36,0,0,1-3-.74,4.35,4.35,0,0,1-.74-3V27.27h4.53l3-5.89H48.55v-9.6H39.76v9.6H35.35l-3,5.88h7.4V46.16a8.14,8.14,0,0,0,.8,3.9,5.81,5.81,0,0,0,2.2,2.3A9.34,9.34,0,0,0,46,53.44a25.16,25.16,0,0,0,3.87.28c.87,0,1.76,0,2.66-.06A21.4,21.4,0,0,0,55,53.41V46.59a10.42,10.42,0,0,1-1.3.19C53.24,46.82,52.76,46.84,52.27,46.84Z"/>
+                            <path class="cls-2" d="M343.07,20.52c-7.39,0-10.22,6.81-10.22,6.81h-.12V21.38h-8.36v32h8.79V40h0c0-7.8,1.52-11.28,8.17-11.28a7.19,7.19,0,0,1,3.44.82l3.77-7.4A9.88,9.88,0,0,0,343.07,20.52Z"/>
+                            <polygon class="cls-2" points="281.9 21.39 276.01 43.06 275.89 43.06 270.44 21.39 261.89 21.39 256.56 43.13 256.44 43.13 250.56 21.39 244.83 32.62 251.43 53.41 260.53 53.41 265.98 31.91 266.1 31.91 271.8 53.41 280.85 53.41 290.94 21.39 281.9 21.39"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+            <h1>travel_assistant</h1>
+            <p>AI Engineering Upskilling Program - Capstone Assessment</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="score-section">
+            <div class="score-details">
+                <div class="overall-rating">EXCELLENT</div>
+                <p class="summary">This is an exemplary capstone project that demonstrates professional-level software engineering and deep understanding of AI agent systems. The architecture is sophisticated with 9 specialized agents orchestrated through LangGraph, including a novel Critic agent for quality assurance that re-ranks suggestions based on weather conflicts with severity scoring. All required components are implemented comprehensively: Pydantic AI agents with well-crafted system prompts and structured outputs, full RAG pipeline with semantic chunking and vector retrieval, Mem0 integration with three-layer memory architecture and enriched query building, robust guardrails with PII detection and output redaction, OTEL observability with Phoenix integration and span enrichment, local SQLite storage with proper schema, and extensive evaluation using Pydantic Evals covering 8 agent-specific unit tests plus integration tests for multiple execution paths. The code quality is outstanding with clean separation of concerns, comprehensive type hints, proper error handling with retry logic, and excellent documentation throughout. The project goes significantly beyond requirements with innovative features like the Critic agent quality gate, dual execution paths for optimization, async memory extraction for latency reduction, enriched query building for better retrieval, output redaction for security, and a polished Streamlit UI with streaming responses and session management. This project represents exceptional work that would be competitive in professional settings and demonstrates mastery of multi-agent orchestration, evaluation-driven development, and production-grade software engineering practices.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Detailed Assessment</h2>
+            
+        <div class="category">
+            <div class="category-header">
+                <h3>System Architecture & Design</h3>
+                <span class="quality-badge" style="background-color: #00CC66">EXCELLENT</span>
+            </div>
+            <p class="justification">This project demonstrates exceptional sophistication in multi-agent architecture with 9 specialized components: Router, RAG retriever, Memory searcher, Location Suggester (Agent A), Weather Analyzer (Agent B) with MCP tool integration, Critic (novel quality gate agent), Reply Narrator (Agent C), Location Detail agent with detail narrator, and General Reply for short-path. The Critic agent is particularly innovative - it validates weather analysis against location suggestions and re-ranks candidates based on severity scores, acting as a quality assurance gate. The dual execution path design (multi-agent vs short-path) with intelligent routing demonstrates advanced optimization thinking. The three-layer memory architecture (short-term session context, Mem0 long-term semantic memory, user profile) with enriched query building shows sophisticated context management. Clear separation between LLM agents and non-LLM nodes (retrieval), well-defined state flow via TypedDict, and async memory extraction post-reply demonstrate professional-grade design. The architecture balances complexity with maintainability through clear abstractions and modular components.</p>
+            <div class="category-improvements">
+                <h4>Areas for Improvement</h4>
+                <ul><li>Add explicit architecture diagrams (visual flowcharts) to illustrate the sophisticated multi-agent orchestration and data flow</li><li>Document the decision rationale for having both Critic and Reply Narrator agents - consider consolidating if there's overlap</li><li>Consider circuit breaker patterns for external service dependencies (Mem0, weather API) to handle failures gracefully</li><li>Add more explicit retry logic documentation for transient failures across different components</li></ul>
+            </div>
+        </div>
+        
+
+        <div class="category">
+            <div class="category-header">
+                <h3>Implementation & Functionality</h3>
+                <span class="quality-badge" style="background-color: #00CC66">EXCELLENT</span>
+            </div>
+            <p class="justification">All required components are implemented comprehensively and working. Pydantic AI: 9 agents with well-crafted system prompts, structured outputs via Pydantic models, and proper tool integration (weather forecast). RAG: Complete pipeline with markdown chunking using langchain-text-splitters, sentence-transformers embeddings (all-MiniLM-L6-v2), SQLite storage with pgvector schema compatibility, and semantic retrieval with cosine similarity. Memory: Mem0 integration with Chroma backend, enriched query building combining conversation history + user profile, async extraction post-reply for latency optimization. Guardrails: Input validation (PII detection, prompt injection, length limits) and output redaction with pattern matching. OTEL: Phoenix integration with Agent.instrument_all(), span enrichment via OpenInferenceSpanProcessor, comprehensive tracing of graph execution, agent runs, and tool calls. Local Storage: SQLite with proper schema (rag_chunks, conversation_history, users), conversation persistence, and session management. The implementation shows clear measurable improvement over simple chatbot with intelligent routing, multi-agent collaboration, context preservation, and quality validation. Error handling includes retry logic and graceful degradation. The code demonstrates advanced patterns like async/await throughout, proper context managers for DB sessions, and type-safe state management.</p>
+            <div class="category-improvements">
+                <h4>Areas for Improvement</h4>
+                <ul><li>Integrate actual weather API instead of mock data in fetch_weather_forecast for production readiness</li><li>Add explicit baseline comparison with quantitative metrics (response quality, latency, user satisfaction scores)</li><li>Implement rate limiting for LLM API calls to prevent quota exhaustion</li><li>Add more comprehensive edge case handling for malformed user inputs beyond current guardrails</li></ul>
+            </div>
+        </div>
+        
+
+        <div class="category">
+            <div class="category-header">
+                <h3>Evaluation & Metrics</h3>
+                <span class="quality-badge" style="background-color: #00CC66">EXCELLENT</span>
+            </div>
+            <p class="justification">The evaluation framework is comprehensive and well-structured using Pydantic Evals exclusively. Coverage includes 8 agent-specific unit evaluations (router, location_suggester, weather_analyzer, critic, reply_narrator, general_reply, location_detail, location_detail_narrator) plus integration tests covering full pipeline execution for recommendation requests, detail requests with session context, and chitchat short-path routing. Each eval uses LLMJudge with clear rubrics specific to agent responsibilities. The evals are actually related to the project and cover edge cases: router handles ambiguous intent, location suggester matches preferences, critic identifies weather conflicts, narrator synthesizes information. Integration tests validate end-to-end behavior including database persistence, RAG retrieval, memory carryover, and session context preservation. The evals demonstrate reproducible setup/teardown, clear pass/fail criteria, and comprehensive coverage of both happy paths and error conditions. Results are documented with expected outputs and metadata tracking. The evaluation strategy shows evaluation-driven development with tests covering multi-agent coordination, context awareness, and quality validation. The integration eval framework includes setup_integration_test() and teardown_integration_test() for proper test isolation.</p>
+            <div class="category-improvements">
+                <h4>Areas for Improvement</h4>
+                <ul><li>Add quantitative metrics alongside qualitative LLM judge evaluations (retrieval precision@k, response latency, memory recall accuracy)</li><li>Document baseline comparison results more formally with benchmark metrics and performance improvements</li><li>Include regression test suite to prevent quality degradation as system evolves</li><li>Add automated eval runs in CI/CD pipeline for continuous quality monitoring</li></ul>
+            </div>
+        </div>
+        
+
+        <div class="category">
+            <div class="category-header">
+                <h3>Code Quality & Engineering</h3>
+                <span class="quality-badge" style="background-color: #00CC66">EXCELLENT</span>
+            </div>
+            <p class="justification">The code quality is outstanding and demonstrates professional-grade engineering practices. Structure is clean with clear separation of concerns: agents/, graph/, rag/, evals/, ui/, with each module focused on a single responsibility. All code uses proper type hints (TypedDict for state, Optional[], list[dict], Pydantic models), comprehensive docstrings explaining purpose/args/returns, and consistent naming conventions. The implementation follows Python best practices: context managers for DB sessions (DatabaseManager), proper async/await patterns, error handling with try/except and logging, and no code repetition. The graph implementation uses clear abstractions with separate files for state, nodes, edges, and retrieval. Agent implementations follow a consistent pattern with system prompts, structured outputs, and clear input/output contracts. The codebase demonstrates advanced patterns: lazy loading (embedding manager singleton), enriched context building, dual execution paths, and proper dependency injection. Comments explain complex logic (e.g., enriched query building, critic severity assessment). The code is highly readable with logical organization and would be maintainable by other developers.</p>
+            <div class="category-improvements">
+                <h4>Areas for Improvement</h4>
+                <ul><li>Add explicit SETUP.md with step-by-step installation instructions and environment setup prerequisites</li><li>Consider extracting magic numbers (DEFAULT_RAG_K=5, CHUNK_SIZE=512) into a centralized config file</li><li>Add more inline comments for complex business logic in Critic agent severity scoring</li><li>Consider using dependency injection framework for better testability of database and memory components</li></ul>
+            </div>
+        </div>
+        
+
+        <div class="category">
+            <div class="category-header">
+                <h3>Documentation & UX</h3>
+                <span class="quality-badge" style="background-color: #00B050">HIGH</span>
+            </div>
+            <p class="justification">The README is comprehensive and well-structured, clearly explaining the project scope (India travel advisor, no bookings), architecture (multi-agent design with detailed agent inventory), and technical decisions (Pydantic AI, Mem0, LangGraph, RAG stack). It includes detailed tables explaining the memory model, RAG stack choices, and agent responsibilities with inputs/outputs. The graph shape is documented with clear flow descriptions for multi-agent and short-path execution. Every Python module has docstrings explaining purpose, and most functions have comprehensive docs with Args/Returns. The code includes inline comments explaining complex logic. However, there are no architecture diagrams or visual flowcharts to illustrate the sophisticated multi-agent orchestration. Setup instructions are implicit through dependencies but lack explicit step-by-step installation guide. The evals include clear descriptions of test purpose and expected behavior. The UI code has helpful comments. The project is easy to understand from reading the code and README, though some complex flows (enriched query building, critic re-ranking logic) would benefit from additional documentation.</p>
+            <div class="category-improvements">
+                <h4>Areas for Improvement</h4>
+                <ul><li>Add SETUP.md with explicit installation steps, prerequisites, and environment configuration</li><li>Include architecture diagrams showing agent flow, data dependencies, and execution paths</li><li>Add screenshots or demo video showing the Streamlit UI in action</li><li>Document the evaluation results with concrete examples of baseline vs multi-agent quality comparison</li><li>Include troubleshooting section for common issues (Mem0 initialization, database setup, Phoenix connection)</li><li>Add API documentation or usage examples beyond the main.py sanity check</li></ul>
+            </div>
+        </div>
+        
+
+        <div class="category">
+            <div class="category-header">
+                <h3>Innovation & Initiative</h3>
+                <span class="quality-badge" style="background-color: #00CC66">EXCELLENT</span>
+            </div>
+            <p class="justification">This project demonstrates exceptional innovation and initiative far beyond the basic requirements. The inclusion of a dedicated Critic agent that validates and re-ranks location candidates based on weather analysis with severity scoring is a novel architectural pattern rarely seen in student projects - this shows sophisticated understanding of quality assurance in multi-agent systems. The three-layer memory architecture (short-term messages, Mem0 long-term semantic memory, user profile) with enriched query building that combines all three layers for better retrieval is innovative. The dual execution path design with intelligent routing (multi-agent vs short-path) for performance optimization shows advanced thinking. The implementation of output redaction as a separate concern from input validation demonstrates security-conscious design. The async memory extraction post-reply to minimize user-facing latency is a creative solution to the latency vs completeness tradeoff. The integration test framework with separate evaluation datasets for different execution paths demonstrates comprehensive testing strategy. The Streamlit UI with word-by-word streaming, session management, and preference persistence provides a polished user experience. The use of enriched context building for better memory retrieval is innovative. The project shows deep engagement with the problem space and explores advanced patterns in multi-agent orchestration, quality assurance, and user experience.</p>
+            <div class="category-improvements">
+                <h4>Areas for Improvement</h4>
+                <ul><li>Explore hybrid search combining semantic and keyword matching for better location name matching</li><li>Consider implementing a planning agent that breaks complex multi-destination queries into sub-tasks</li><li>Add user feedback loop to improve recommendations over time with preference learning</li><li>Explore cross-encoder reranking for improved RAG retrieval quality</li></ul>
+            </div>
+        </div>
+        
+        </div>
+        
+        <div class="section">
+            <div class="insights-grid">
+                <div class="insight-box strengths">
+                    <h3>Key Strengths</h3>
+                    <ul><li>Exceptional multi-agent architecture with 9 specialized components including novel Critic agent that validates and re-ranks candidates based on weather severity scoring</li>
+<li>Comprehensive implementation of all required components with production-grade code quality, proper type hints, error handling, and separation of concerns</li>
+<li>Sophisticated three-layer memory system (session context, Mem0 long-term semantic memory, user profile) with innovative enriched query building for better retrieval</li>
+<li>Extensive evaluation framework using Pydantic Evals with 8 agent-specific unit tests plus integration tests covering recommendation, detail requests, and chitchat paths</li>
+<li>Clean, well-documented, maintainable code with consistent patterns, proper async/await, context managers, and no repetition</li>
+<li>Innovative dual-path routing (multi-agent vs short-path) for performance optimization with intelligent intent classification</li>
+<li>Robust security with both input guardrails (PII detection, prompt injection) and output redaction, plus async memory extraction for latency reduction</li>
+<li>Polished Streamlit UI with session management, word-by-word streaming responses, preference persistence, and multi-user support</li></ul>
+                </div>
+                <div class="insight-box improvements">
+                    <h3>Areas for Improvement</h3>
+                    <ul><li>Add explicit SETUP.md with step-by-step installation instructions, prerequisites, and environment configuration</li>
+<li>Include architecture diagrams (visual flowcharts) to illustrate the sophisticated multi-agent orchestration and data flow between components</li>
+<li>Integrate actual weather API instead of mock data in fetch_weather_forecast for production readiness</li>
+<li>Add quantitative metrics (retrieval precision@k, latency benchmarks, memory recall accuracy) alongside qualitative LLM judge evaluations</li>
+<li>Document baseline comparison results more formally with benchmark metrics showing measurable improvement over simple chatbot</li>
+<li>Consider circuit breaker patterns for external service dependencies (Mem0, weather API) to handle failures gracefully</li></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Generated by <span class="tw-brand">Thoughtworks</span> Capstone Assessor • AI Engineering Upskilling Program
+    </div>
+</body>
+</html>
